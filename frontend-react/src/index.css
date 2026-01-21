@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  /* Modern color palette based on Slate */
+  --color-primary-dark: #0f172a;
+  --color-primary: #1e293b;
+  --color-secondary: #334155;
+  --color-muted: #64748b;
+  --color-light: #94a3b8;
+  --color-lighter: #cbd5e1;
+  --color-background: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-gray-50 text-slate-900;
+  }
+}
