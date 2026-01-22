@@ -329,47 +329,26 @@ class ProductController {
         });
       }
 
-      // Calculate total
+      // Calculate total and new stock
       const total = parseFloat(product.price) * parseInt(quantity);
       const newStock = product.stock - parseInt(quantity);
 
-      // Use database transaction to ensure data consistency
-      const result = await prisma.$transaction(async (tx) => {
-        // Update product stock
-        const updatedProduct = await tx.product.update({
-          where: { id: parseInt(id) },
-          data: { stock: newStock }
-        });
-
-        // Create transaction record
-        const transaction = await tx.transaction.create({
-          data: {
-            productId: parseInt(id),
-            userId: userId,
-            quantity: parseInt(quantity),
-            total: total
-          },
-          include: {
-            product: true,
-            user: {
-              select: {
-                id: true,
-                name: true,
-                email: true
-              }
-            }
-          }
-        });
-
-        return { updatedProduct, transaction };
+      // Update product stock
+      const updatedProduct = await prisma.product.update({
+        where: { id: parseInt(id) },
+        data: { stock: newStock }
       });
 
       res.json({
         success: true,
         message: `Penjualan berhasil! ${quantity} unit ${product.name} terjual. Sisa stok: ${newStock}`,
         data: {
-          product: result.updatedProduct,
-          transaction: result.transaction
+          product: updatedProduct,
+          transaction: {
+            quantity: parseInt(quantity),
+            total: total,
+            productName: product.name
+          }
         }
       });
 

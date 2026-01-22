@@ -11,8 +11,6 @@ function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  
-  const roleId = 3;
 
   const validatePassword = (pwd) => {
     const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
@@ -28,7 +26,8 @@ function RegisterPage() {
     
     setLoading(true);
     try {
-      await api.post('/auth/register', { name, email, password, roleId });
+      // Kirim role: "Pelanggan" (default) - backend akan set otomatis
+      await api.post('/auth/register', { name, email, password });
       toast.success('Registrasi berhasil! Silakan login.');
       navigate('/login');
     } catch (error) {

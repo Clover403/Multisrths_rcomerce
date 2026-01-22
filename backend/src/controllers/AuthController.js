@@ -161,12 +161,12 @@ class AuthController {
    * REGISTER USER BARU
    * ------------------------------------------
    * Endpoint: POST /api/auth/register
-   * Body: { name, email, password, role }
+   * Body: { name, email, password, role (optional) }
    * 
    * Proses:
    * 1. Validasi input (termasuk password strength)
    * 2. Cek apakah email sudah terdaftar
-   * 3. Validasi role (User atau Seller)
+   * 3. Validasi role (default: Pelanggan)
    * 4. Hash password dengan bcrypt
    * 5. Simpan user ke database
    * 6. Buat JWT token
@@ -207,14 +207,15 @@ class AuthController {
         });
       }
 
-      // STEP 5: Validasi dan ambil role (User atau Seller)
-      const allowedRoles = ['User', 'Seller'];
-      const selectedRole = role || 'User'; // Default ke User
+      // STEP 5: Validasi dan ambil role (default: Pelanggan)
+      // User yang register sendiri otomatis jadi Pelanggan
+      const allowedRoles = ['Pelanggan', 'Seller'];
+      const selectedRole = role || 'Pelanggan'; // Default ke Pelanggan
       
       if (!allowedRoles.includes(selectedRole)) {
         return res.status(400).json({
           success: false,
-          message: 'Role harus User atau Seller.'
+          message: 'Role harus Pelanggan atau Seller.'
         });
       }
 
@@ -225,7 +226,7 @@ class AuthController {
       if (!roleData) {
         return res.status(500).json({
           success: false,
-          message: 'Role tidak ditemukan di database.'
+          message: 'Role tidak ditemukan di database. Pastikan seeding sudah dijalankan.'
         });
       }
 

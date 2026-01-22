@@ -403,50 +403,17 @@ function AdminPanelPage() {
                             </span>
                           </td>
                           <td className="py-4 px-6">
-                            <div className="flex items-center gap-2">
-                              {/* Stock Badge */}
-                              <span
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium ${
-                                  product.stock > 10
-                                    ? "bg-green-50 text-green-700 border border-green-200"
-                                    : product.stock > 0
-                                      ? "bg-yellow-50 text-yellow-700 border border-yellow-200"
-                                      : "bg-red-50 text-red-700 border border-red-200"
-                                }`}
-                              >
-                                {/* Status Indicator Dot */}
-                                <span
-                                  className={`w-2 h-2 rounded-full ${
-                                    product.stock > 10
-                                      ? "bg-green-500"
-                                      : product.stock > 0
-                                        ? "bg-yellow-500"
-                                        : "bg-red-500"
-                                  }`}
-                                />
-                                <span className="font-semibold">
-                                  {product.stock}
-                                </span>
-                                <span className="text-xs opacity-75">unit</span>
-                              </span>
-                              
-                              {/* Status Label */}
-                              {product.stock === 0 && (
-                                <span className="text-xs text-red-600 font-medium">
-                                  Habis
-                                </span>
-                              )}
-                              {product.stock > 0 && product.stock <= 5 && (
-                                <span className="text-xs text-yellow-600 font-medium">
-                                  Hampir Habis
-                                </span>
-                              )}
-                              {product.stock > 5 && product.stock <= 10 && (
-                                <span className="text-xs text-yellow-600 font-medium">
-                                  Terbatas
-                                </span>
-                              )}
-                            </div>
+                            <span
+                              className={`inline-flex items-center justify-center w-12 h-12 rounded-full text-sm font-bold ${
+                                product.stock > 10
+                                  ? "bg-green-100 text-green-700"
+                                  : product.stock > 0
+                                    ? "bg-yellow-100 text-yellow-700"
+                                    : "bg-red-100 text-red-700"
+                              }`}
+                            >
+                              {product.stock}
+                            </span>
                           </td>
                           <td className="py-4 px-6">
                             <span className="text-slate-500 text-sm">
