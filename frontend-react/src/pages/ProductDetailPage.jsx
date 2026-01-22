@@ -54,7 +54,21 @@ function ProductDetailPage() {
 
   const handleQuantityChange = (delta) => {
     const newQuantity = quantity + delta;
-    if (newQuantity >= 1 && newQuantity <= (product?.stock || 1)) {
+    const currentStock = product?.stock || 0;
+    
+    // Validasi untuk tombol Plus (+)
+    if (delta > 0) {
+      if (currentStock <= 0) {
+        toast.error('Tidak bisa menambah quantity! Stock produk habis (0)', { duration: 4000 });
+        return;
+      }
+      if (quantity >= currentStock) {
+        toast.error(`Tidak bisa menambah quantity! Stock tersisa: ${currentStock} unit`, { duration: 4000 });
+        return;
+      }
+    }
+    
+    if (newQuantity >= 1 && newQuantity <= currentStock) {
       setQuantity(newQuantity);
     }
   };
@@ -231,7 +245,7 @@ function ProductDetailPage() {
                 {canSell && product.stock === 0 && (
                   <div className="border-t border-slate-200 pt-6">
                     <div className="p-4 bg-red-50 rounded-xl border border-red-200 flex items-center gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0" />
+                      <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
                       <p className="text-red-700">
                         Stok produk habis. Tidak dapat melakukan penjualan.
                       </p>
@@ -260,7 +274,7 @@ function ProductDetailPage() {
 
             <div className="space-y-4 mb-6">
               <div className="flex gap-4 p-4 bg-slate-50 rounded-xl">
-                <div className="w-16 h-16 bg-slate-200 rounded-lg overflow-hidden flex-shrink-0">
+                <div className="w-16 h-16 bg-slate-200 rounded-lg overflow-hidden shrink-0">
                   {product.imageUrl ? (
                     <img 
                       src={product.imageUrl} 
