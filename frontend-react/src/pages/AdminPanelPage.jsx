@@ -765,19 +765,41 @@ function AdminPanelPage() {
                 <input
                   type="number"
                   value={sellQuantity}
-                  onChange={(e) =>
-                    setSellQuantity(Math.max(1, parseInt(e.target.value) || 1))
-                  }
+                  onChange={(e) => {
+                    const inputValue = parseInt(e.target.value) || 1;
+                    const currentStock = sellModal.product?.stock || 0;
+                    
+                    if (currentStock <= 0) {
+                      toast.error('Stock produk habis! Tidak bisa menjual produk dengan stock 0', { duration: 4000 });
+                      setSellQuantity(1);
+                      return;
+                    }
+                    
+                    if (inputValue > currentStock) {
+                      toast.error(`Quantity melebihi stock! Stock tersedia: ${currentStock} unit`, { duration: 4000 });
+                      setSellQuantity(currentStock);
+                      return;
+                    }
+                    
+                    setSellQuantity(Math.max(1, inputValue));
+                  }}
                   className="w-20 text-center py-2 border border-slate-200 rounded-lg font-semibold"
                   min="1"
                   max={sellModal.product?.stock}
                 />
                 <button
-                  onClick={() =>
-                    setSellQuantity(
-                      Math.min(sellModal.product?.stock || 1, sellQuantity + 1),
-                    )
-                  }
+                  onClick={() => {
+                    const currentStock = sellModal.product?.stock || 0;
+                    if (currentStock <= 0) {
+                      toast.error('Tidak bisa menambah quantity! Stock produk habis (0)', { duration: 4000 });
+                      return;
+                    }
+                    if (sellQuantity >= currentStock) {
+                      toast.error(`Tidak bisa menambah quantity! Stock tersisa: ${currentStock} unit`, { duration: 4000 });
+                      return;
+                    }
+                    setSellQuantity(Math.min(currentStock, sellQuantity + 1));
+                  }}
                   className="w-10 h-10 flex items-center justify-center border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
