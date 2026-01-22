@@ -56,19 +56,24 @@ function ProductDetailPage() {
     const newQuantity = quantity + delta;
     const currentStock = product?.stock || 0;
     
+    console.log('handleQuantityChange called:', { delta, quantity, currentStock, newQuantity });
+    
     // Validasi untuk tombol Plus (+)
     if (delta > 0) {
       if (currentStock <= 0) {
+        console.log('Stock habis! Showing toast...');
         toast.error('Tidak bisa menambah quantity! Stock produk habis (0)', { duration: 4000 });
         return;
       }
       if (quantity >= currentStock) {
+        console.log('Quantity sudah maksimal! Showing toast...');
         toast.error(`Tidak bisa menambah quantity! Stock tersisa: ${currentStock} unit`, { duration: 4000 });
         return;
       }
     }
     
     if (newQuantity >= 1 && newQuantity <= currentStock) {
+      console.log('Setting quantity to:', newQuantity);
       setQuantity(newQuantity);
     }
   };
@@ -216,8 +221,7 @@ function ProductDetailPage() {
                         </span>
                         <button
                           onClick={() => handleQuantityChange(1)}
-                          disabled={quantity >= product.stock}
-                          className="p-3 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="p-3 hover:bg-slate-50 transition-colors"
                         >
                           <Plus className="w-5 h-5" />
                         </button>
@@ -306,8 +310,7 @@ function ProductDetailPage() {
                   <span className="w-10 text-center font-medium">{quantity}</span>
                   <button
                     onClick={() => handleQuantityChange(1)}
-                    disabled={quantity >= product.stock}
-                    className="p-2 hover:bg-slate-50 transition-colors disabled:opacity-50"
+                    className="p-2 hover:bg-slate-50 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
