@@ -11,14 +11,7 @@ Aplikasi web untuk mencatat stok barang, memproses transaksi penjualan, dan meng
 - **JWT** - Authentication dengan token
 - **bcryptjs** - Password hashing
 
-### Frontend - Next.js (Advanced)
-- **Next.js 16** - React Framework dengan SSR
-- **Tailwind CSS** - Styling
-- **Zustand** - State Management
-- **Axios** - HTTP Client
-- **React Hot Toast** - Notifications
-
-### Frontend - React (Junior Friendly) ⭐ NEW
+### Frontend - React 
 - **React 19 + Vite** - Lightweight dan cepat
 - **Tailwind CSS** - Styling dengan utility classes
 - **React Router DOM** - Client-side routing
@@ -158,7 +151,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-### Frontend Setup (React - Junior Friendly) ⭐ RECOMMENDED
+### Frontend Setup 
 
 ```bash
 cd frontend-react
@@ -227,7 +220,7 @@ npm run build      # Build for production
 npm run start      # Start production server
 ```
 
-### Frontend React ⭐
+### Frontend React 
 ```bash
 npm run dev        # Start development server (port 5173)
 npm run build      # Build for production
